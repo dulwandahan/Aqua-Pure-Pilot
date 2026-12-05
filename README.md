@@ -10,7 +10,7 @@
 
 AquaPure Pilot is a floating waste collection robot developed in November 2024 for IE1004 – Computational Thinking at the Sri Lanka Institute of Information Technology (SLIIT). The prototype combines a motorized conveyor, paddle-wheel propulsion, embedded control, wireless monitoring and laptop-based YOLO object detection.
 
-This independently maintained archive preserves original engineering evidence and prepares for a later software reconstruction. Both original Arduino sketches have been lost. No replacement firmware is included in this stage.
+This independently maintained archive preserves original engineering evidence and includes Stage 3 replacement firmware and vision software. Both original Arduino sketches have been lost; reconstructed code is not original or hardware-validated.
 
 ## Project demonstrations
 
@@ -52,9 +52,9 @@ See [hardware notes](hardware/README.md) and [mechanical design](mechanical/READ
 |---|---|
 | Original photographs, poster and report | Archived |
 | Original demonstration footage | Archived |
-| ESP32 and ESP32-CAM source | Lost; reconstruction planned |
-| YOLO model and integration | Original version not recovered |
-| Web interface | Reconstruction planned |
+| ESP32 and ESP32-CAM source | Reconstructed; validation pending |
+| YOLO model and integration | Replacement bridge prepared; original weights not recovered |
+| Web interface | Reconstructed dashboard with simulation mode |
 | Hardware validation of replacement code | Not performed |
 
 ## Project history and attribution
@@ -73,9 +73,13 @@ Team members created separate repositories during the original development. This
 
 [Related historical team repository](https://github.com/Shamim-Basha/Aqua-Pure-Pilot-IOT-Floating-Trash-Collector). Its detection implementation has not been reconciled with the original YOLO workflow; no third-party code has been copied into this archive.
 
+## Stage 3: vision and control
+
+See [vision setup](computer-vision/README.md) and [dashboard instructions](web-interface/README.md). Replacement software is not hardware validated.
+
 ## Limitations and next steps
 
-The original report describes successful prototype testing, but quantitative performance data and exact firmware behavior have not been independently verified. Planned reconstruction will be labeled separately and tested before any operational claims are made.
+The original report describes successful prototype testing, but quantitative performance data and exact firmware behavior have not been independently verified. Replacement firmware is labeled separately and requires compilation and bench testing before operation. See [main controller](firmware/main-controller/README.md), [camera](firmware/camera-module/README.md), and [revised wiring](hardware/pin-configuration.md).
 
 ## Rights
 

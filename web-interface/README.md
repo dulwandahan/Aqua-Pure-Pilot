@@ -1,3 +1,5 @@
-# web-interface
+# Control dashboard
 
-Reserved for later reconstruction. No original source or validated replacement is included in Stage 1.
+Open dashboard.html locally for simulation (synthetic telemetry, no hardware commands). For live control, flash the updated main-controller sketch, configure Wi-Fi, token and calibrated load cell as described in the firmware README, and open the controller IP in a browser. Disable simulation explicitly. Enter the configured token and camera stream URL. Tare the empty bin and arm only on a safe bench. The dashboard uses the existing same-origin /status and /command endpoints. No separate web server is required. The HTML is embedded in the sketch; if edited, synchronize the raw HTML string manually.
+
+The Stage 2 firmware lease is 750 ms: idle manual operation may disarm, and a conveyor toggle alone does not keep the lease alive. Simulation approximates this timeout, not motor or sensor physics. The raw camera feed is separate from YOLO overlays. Emergency stop is software-only; use a physical power disconnect for bench work. Never expose the controller to the public internet.
