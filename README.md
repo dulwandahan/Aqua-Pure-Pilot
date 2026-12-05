@@ -104,15 +104,7 @@ validation/         Test plan and evidence status
 .github/workflows/  Automated source checks
 ```
 
-## Project history and team
 
-Original development: November 2024, Sri Lanka Institute of Information Technology (SLIIT), IE1004 — Computational Thinking.
-
-**Original team:** Dulwan Dahan · Shamim Basha · Sabeerul Rashaad · Chamath Dilshan.
-
-**Archive maintainer:** Dulwan Dahan. Software reconstruction: December 2026. Individual contribution details have not yet been recorded. Separate repositories were maintained during the original project; this archive does not claim sole authorship.
-
-[Related historical team repository](https://github.com/Shamim-Basha/Aqua-Pure-Pilot-IOT-Floating-Trash-Collector). Its detection code has not been reconciled with the original YOLO workflow and is not copied here.
 
 ## Rights and publication
 
