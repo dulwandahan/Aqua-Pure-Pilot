@@ -1,3 +1,9 @@
-# main-controller
+# Main controller — reconstructed December 2026
 
-Reserved for later reconstruction. No original source or validated replacement is included in Stage 1.
+Target ESP32 Dev Module, Arduino ESP32 core 3.x, HX711 library by Bogdan Necula. Open main-controller.ino. Configure Wi-Fi and a unique control token; use a private isolated LAN only (HTTP is not encrypted). Revised wiring: [pin map](../../hardware/pin-configuration.md). Motor enable must have hardware pull-down. No original source recovered.
+
+Calibration: with motors physically disconnected, obtain HX711 raw readings using a separate calibration sketch, empty and with a known mass. Set COUNTS_PER_GRAM to (loaded minus empty)/known grams, including sign. Default zero intentionally prevents arming. Set LIMIT_G only after flotation and stability testing; 500 g is a provisional bench setting, not a verified safe capacity. Tare empty bin through console after every boot. Find controller IP in router DHCP list. Open http://IP/ and enter token. Arm only after sensor readings are valid. Hold direction buttons; release stops. Conveyor toggle expires with the 750 ms command lease unless direction commands continue. Stop disarms. Auto requires repeated vision messages; no target means stop, not search. Obstacle detection stops and disarms rather than attempting an unverified avoidance maneuver. No speed control; full duty only. Reverse is also inhibited by front obstacle; no rear sensor. Do not operate unattended.
+
+API: GET /status; POST /command?op=arm|stop|tare|auto|manual|idle|forward|reverse|left|right|collect; POST /vision?seen=1&offset=-30 (normalized horizontal offset -100 left to +100 right). POST requires X-Token header. Stage 3 must send vision updates at least 5 Hz. No target: seen=0&offset=0. This is a new protocol, not recovered original behavior.
+
+Validation pending: compile with actual Arduino toolchain; verify boot enable low, motor direction, sensor voltage, tare and load calibration, disconnect and stale commands, obstacle stop, full-bin stop, camera loss and physical cutoff. No water deployment until electrical and mechanical safety verified.
